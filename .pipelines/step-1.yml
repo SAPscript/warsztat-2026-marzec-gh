@@ -1,0 +1,31 @@
+trigger:
+  paths:
+    include:
+      - .pipelines/step-1.yml
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  serviceConnection: 'warsztat-2026-marzec'
+
+jobs:
+  - job: test
+    displayName: Test
+
+    steps:
+      - checkout: self
+
+      - task: PowerShell@2
+        displayName: Hello World
+        inputs:
+          targetType: inline
+          script: Write-Host "Hello World"
+
+      - task: AzureCLI@2
+        displayName: List Resource Groups
+        inputs:
+          azureSubscription: $(serviceConnection)
+          scriptType: bash
+          scriptLocation: inlineScript
+          inlineScript: az group list --output table
