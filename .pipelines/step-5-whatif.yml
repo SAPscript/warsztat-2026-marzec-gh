@@ -11,23 +11,28 @@ parameters:
     type: string
 
 jobs:
-  - job: whatif
-    displayName: WhatIf
+  - deployment: whatif
+    displayName: What-If
+    environment: approval_${{ parameters.env_name }}
+    pool:
+      vmImage: ubuntu-latest
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: self
 
-    steps:
-      - checkout: self
-
-      - task: AzureCLI@2
-        displayName: Bicep What-If
-        inputs:
-          azureSubscription: ${{ parameters.serviceConnection }}
-          scriptType: pscore
-          scriptLocation: inlineScript
-          workingDirectory: ${{ parameters.bicepWorkingDir }}
-          inlineScript: |
-            az deployment sub what-if `
-              --subscription ${{ parameters.subscriptionId }} `
-              --location ${{ parameters.location }} `
-              --template-file main.bicep `
-              --parameters main.${{ parameters.env_name }}.bicepparam `
-              --name "sub-step5-whatif-$(Build.BuildId)"
+            - task: AzureCLI@2
+              displayName: Bicep What-If
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                scriptType: pscore
+                scriptLocation: inlineScript
+                workingDirectory: ${{ parameters.bicepWorkingDir }}
+                inlineScript: |
+                  az deployment sub what-if `
+                    --subscription ${{ parameters.subscriptionId }} `
+                    --location ${{ parameters.location }} `
+                    --template-file main.bicep `
+                    --parameters main.${{ parameters.env_name }}.bicepparam `
+                    --name "sub-step5-whatif-$(Build.BuildId)"
