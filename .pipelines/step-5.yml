@@ -19,7 +19,7 @@ stages:
     displayName: Bicep WhatIf
 
     jobs:
-      - template: .pipelines/step-5-whatif.yml
+      - template: step-5-whatif.yml
         parameters:
           serviceConnection: $(serviceConnection)
           subscriptionId: $(subscriptionId)
@@ -35,7 +35,7 @@ stages:
     #condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
 
     jobs:
-      - template: .pipelines/step-5-deploy.yml
+      - template: step-5-deploy.yml
         parameters:
           serviceConnection: $(serviceConnection)
           subscriptionId: $(subscriptionId)
