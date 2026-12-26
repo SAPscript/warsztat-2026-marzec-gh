@@ -1,0 +1,42 @@
+trigger:
+  paths:
+    include:
+      - .pipelines/step-5.yml
+      - step-5/**
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  serviceConnection: 'warsztat-2026-marzec'
+  subscriptionId: 'f7b9f6d2-5238-47a4-82b0-ca2fe2db7f11'
+  location: 'westeurope'
+  bicepWorkingDir: '$(System.DefaultWorkingDirectory)/step-5'
+  
+
+stages:
+  - stage: bicep_whatif
+    displayName: Bicep WhatIf
+
+    jobs:
+      - template: .pipelines/step-5-whatif.yml
+        parameters:
+          serviceConnection: $(serviceConnection)
+          subscriptionId: $(subscriptionId)
+          location: $(location)
+          bicepWorkingDir: $(bicepWorkingDir) 
+  
+  - stage: bicep_deploy
+    displayName: Bicep Deploy
+    dependsOn: bicep_whatif
+    condition: succeeded()
+    #condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+
+    jobs:
+      - template: .pipelines/step-5-deploy.yml
+        parameters:
+          serviceConnection: $(serviceConnection)
+          subscriptionId: $(subscriptionId)
+          location: $(location)
+          bicepWorkingDir: $(bicepWorkingDir) 
+
