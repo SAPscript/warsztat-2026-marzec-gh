@@ -15,7 +15,7 @@ variables:
 
 
 stages:
-  - stage: bicep_whatif
+  - stage: bicep_whatif_dev
     displayName: Bicep WhatIf
 
     jobs:
@@ -28,7 +28,7 @@ stages:
           env_name: 'dev'
           
   
-  - stage: bicep_deploy
+  - stage: bicep_deploy_dev
     displayName: Bicep Deploy
     dependsOn: bicep_whatif
     condition: succeeded()
@@ -42,4 +42,32 @@ stages:
           location: $(location)
           bicepWorkingDir: $(bicepWorkingDir) 
           env_name: 'dev'
+
+  - stage: bicep_whatif_test
+    displayName: Bicep WhatIf
+
+    jobs:
+      - template: step-5-whatif.yml
+        parameters:
+          serviceConnection: $(serviceConnection)
+          subscriptionId: $(subscriptionId)
+          location: $(location)
+          bicepWorkingDir: $(bicepWorkingDir) 
+          env_name: 'test'
+          
+  
+  - stage: bicep_deploy_test
+    displayName: Bicep Deploy
+    dependsOn: bicep_whatif_test
+    condition: succeeded()
+    #condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+
+    jobs:
+      - template: step-5-deploy.yml
+        parameters:
+          serviceConnection: $(serviceConnection)
+          subscriptionId: $(subscriptionId)
+          location: $(location)
+          bicepWorkingDir: $(bicepWorkingDir) 
+          env_name: 'test'
 

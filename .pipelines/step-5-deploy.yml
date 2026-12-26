@@ -12,7 +12,7 @@ parameters:
 
 jobs:
   - deployment: deploy
-    displayName: Bicep Deploy - Step 5
+    displayName: Deploy
     environment: approval_${{ parameters.env_name }}
     pool:
       vmImage: ubuntu-latest
