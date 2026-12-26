@@ -7,6 +7,8 @@ parameters:
     type: string
   - name: bicepWorkingDir
     type: string
+  - name: env_name
+    type: string
 
 jobs:
   - job: deploy
@@ -27,5 +29,5 @@ jobs:
               --subscription ${{ parameters.subscriptionId }} `
               --location ${{ parameters.location }} `
               --template-file main.bicep `
-              --parameters main.dev.bicepparam `
+              --parameters main.${{ parameters.env_name }}.bicepparam `
               --name "sub-step5-deploy-$(Build.BuildId)"

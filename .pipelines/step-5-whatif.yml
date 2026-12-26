@@ -7,10 +7,12 @@ parameters:
     type: string
   - name: bicepWorkingDir
     type: string
+  - name: env_name
+    type: string
 
 jobs:
   - job: whatif
-    displayName: Bicep WhatIf- Step 5
+    displayName: WhatIf
 
     steps:
       - checkout: self
@@ -27,5 +29,5 @@ jobs:
               --subscription ${{ parameters.subscriptionId }} `
               --location ${{ parameters.location }} `
               --template-file main.bicep `
-              --parameters main.dev.bicepparam `
+              --parameters main.${{ parameters.env_name }}.bicepparam `
               --name "sub-step5-whatif-$(Build.BuildId)"
