@@ -5,8 +5,8 @@
 # WYMAGANE: Dane Azure
 # ============================================================================
 
-subscription_id = "000000-0000-0000-000000000000" # Replace with your subscription ID
-tenant_id       = "000000-0000-0000-000000000000" # Replace with your tenant ID
+subscription_id = "f7b9f6d2-5238-47a4-82b0-ca2fe2db7f11" # Replace with your subscription ID
+tenant_id       = "b41b72d0-4e9f-4c26-8a69-f949f367c91d" # Replace with your tenant ID
 
 # ============================================================================
 # Konfiguracja zasobów

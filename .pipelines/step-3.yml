@@ -1,0 +1,40 @@
+trigger:
+  paths:
+    include:
+      - .pipelines/step-3.yml
+      - step-3/**
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  serviceConnection: 'warsztat-2026-marzec'
+  subscriptionId: '5c9cbd5d-d8b7-4654-a99c-2560c0abe8d2'
+  terraformWorkingDir: '$(System.DefaultWorkingDirectory)/step-3'
+
+
+
+stages:
+
+  ## Stage: Terraform Plan
+  - stage: terraform_plan
+    displayName: Terraform Plan
+    jobs:
+      - template: step-3-plan.yml
+        parameters:
+          serviceConnection: $(serviceConnection)
+          subscriptionId: $(subscriptionId)
+          terraformWorkingDir: $(terraformWorkingDir)
+
+  ## Stage: Terraform Apply
+  - stage: terraform_apply
+    displayName: Terraform Apply
+    dependsOn: terraform_plan
+    condition: succeeded()
+    #condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - template: step-3-apply.yml
+        parameters:
+          serviceConnection: $(serviceConnection)
+          subscriptionId: $(subscriptionId)
+          terraformWorkingDir: $(terraformWorkingDir)
