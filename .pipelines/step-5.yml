@@ -30,7 +30,7 @@ stages:
   
   - stage: bicep_deploy_dev
     displayName: Bicep Deploy
-    dependsOn: bicep_whatif
+    dependsOn: bicep_whatif_dev
     condition: succeeded()
     #condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
 
