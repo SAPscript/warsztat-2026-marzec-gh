@@ -9,7 +9,7 @@ pool:
 
 variables:
   serviceConnection: 'warsztat-2026-marzec'
-  subscriptionId: '5c9cbd5d-d8b7-4654-a99c-2560c0abe8d2'
+  subscriptionId: 'f7b9f6d2-5238-47a4-82b0-ca2fe2db7f112'
   terraformWorkingDir: '$(System.DefaultWorkingDirectory)/step-2'
 
 jobs:

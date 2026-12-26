@@ -1,0 +1,50 @@
+trigger:
+  paths:
+    include:
+      - .pipelines/step-4.yml
+      - step-4/**
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  serviceConnection: 'warsztat-2026-marzec'
+  subscriptionId: 'f7b9f6d2-5238-47a4-82b0-ca2fe2db7f11'
+  location: 'westeurope'
+  bicepWorkingDir: '$(System.DefaultWorkingDirectory)/step-4'
+
+jobs:
+  - job: bicep_deploy
+    displayName: Bicep Deploy - Step 4
+
+    steps:
+      - checkout: self
+
+      - task: AzureCLI@2
+        displayName: Bicep What-If
+        inputs:
+          azureSubscription: $(serviceConnection)
+          scriptType: pscore
+          scriptLocation: inlineScript
+          workingDirectory: $(bicepWorkingDir)
+          inlineScript: |
+            az deployment sub what-if `
+              --subscription $(subscriptionId) `
+              --location $(location) `
+              --template-file main.bicep `
+              --parameters main.dev.bicepparam
+
+      - task: AzureCLI@2
+        displayName: Bicep Deploy
+        inputs:
+          azureSubscription: $(serviceConnection)
+          scriptType: pscore
+          scriptLocation: inlineScript
+          workingDirectory: $(bicepWorkingDir)
+          inlineScript: |
+            az deployment sub create `
+              --subscription $(subscriptionId) `
+              --location $(location) `
+              --template-file main.bicep `
+              --parameters main.dev.bicepparam `
+              --name "sub-step4-deploy-$(Build.BuildId)"
